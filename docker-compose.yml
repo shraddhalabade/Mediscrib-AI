@@ -1,0 +1,79 @@
+services:
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: mediscribe-web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+      - VITE_API_URL=http://localhost:4000
+    networks:
+      - mediscribe-network
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+    container_name: mediscribe-api
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./services/api:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - AI_ENGINE_URL=http://ai-engine:8000
+    networks:
+      - mediscribe-network
+    depends_on:
+      - ai-engine
+
+  ai-engine:
+    build:
+      context: ./services/ai-engine
+      dockerfile: Dockerfile
+    container_name: mediscribe-ai-engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/ai-engine:/app
+    env_file:
+      - .env
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - mediscribe-network
+
+  db:
+    image: postgres:15
+    container_name: mediscribe-db
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=mediscribe
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./supabase/setup_db.sql:/docker-entrypoint-initdb.d/setup_db.sql
+    networks:
+      - mediscribe-network
+
+networks:
+  mediscribe-network:
+    driver: bridge
+
+volumes:
+  pgdata:

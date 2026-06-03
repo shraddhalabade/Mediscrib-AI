@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx expo install:*)",
+      "Bash(npm install)",
+      "Bash(docker ps:*)",
+      "Bash(python3:*)",
+      "WebFetch(domain:expo.dev)",
+      "Bash(do:*)",
+      "Bash(rm:*)",
+      "Bash(node:*)",
+      "Bash(xargs python3:*)",
+      "Bash(xargs sh:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+# Optional: Local transcription (Faster-Whisper) - requires pkg-config + FFmpeg in Docker
+# Use only if WHISPER_BACKEND=faster-whisper. Otherwise use openai-api (default).
+faster-whisper==1.0.1
+torch>=2.0.0

@@ -1,0 +1,31 @@
+{
+  "name": "@mediscribe/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon --watch src src/index.js",
+    "dev:mock": "USE_MOCK_ENDPOINT=true KEEP_AUDIO_FILES=true TRANSCRIPTION_INTERVAL_MS=5000 nodemon --watch src src/index.js",
+    "start": "node src/index.js",
+    "seed": "node scripts/seed_data.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "test:pipeline": "node scripts/test_audio_pipeline.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "form-data": "^4.0.0",
+    "pg": "^8.20.0",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "socket.io-client": "^4.7.2"
+  }
+}

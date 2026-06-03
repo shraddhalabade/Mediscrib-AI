@@ -1,0 +1,23 @@
+# MediScribe AI Engine - API-only (no local models, no CUDA)
+# Use this for transcription via OpenAI Whisper API + LLM via OpenAI.
+
+# FastAPI Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+pydantic>=2.12.0
+
+# LLM + Transcription APIs
+openai==1.12.0  # Whisper API + GPT for extraction
+
+# Audio handling (for file upload/processing before sending to API)
+aiofiles==23.2.1
+pydub==0.25.1
+
+# Utilities
+python-dotenv==1.0.0
+httpx==0.26.0
+
+# Testing
+pytest<10.0.0
+pytest-asyncio>=0.23.5
